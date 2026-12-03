@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.log
+backups/
+coverage/
+studio-media/
+.env.*.local
+
+*.bak*
+_para_apagar/
+.env
+.env.*
+!apps/api/.env.example

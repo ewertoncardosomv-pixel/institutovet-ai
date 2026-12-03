@@ -1,0 +1,36 @@
+{
+  "name": "@institutovet-ai/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "start": "node --env-file=.env dist/index.js",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-migrations.mjs",
+    "migrate": "tsx --env-file=.env src/scripts/migrate.ts",
+    "create-admin": "tsx --env-file=.env src/scripts/create-admin.ts",
+    "test": "tsx --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "diagnose": "tsx --env-file=.env src/scripts/diagnose.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/cors": "11.4.3",
+    "@fastify/jwt": "10.2.8",
+    "@fastify/rate-limit": "11.2.2",
+    "@google/genai": "3.3.0",
+    "bcryptjs": "3.0.3",
+    "fastify": "5.12.8",
+    "node-html-parser": "9.0.7",
+    "openai": "7.57.0",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,18 @@
+# PostgreSQL local para desenvolvimento (opcional — use se tiver o Docker Desktop instalado).
+# Alternativa: instalar o PostgreSQL 16 direto no Windows (veja o README).
+services:
+  postgres:
+    image: postgres:16
+    container_name: institutovet-ai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: institutovet
+      POSTGRES_PASSWORD: troque-esta-senha
+      POSTGRES_DB: institutovet_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - institutovet_ai_data:/var/lib/postgresql/data
+
+volumes:
+  institutovet_ai_data:
