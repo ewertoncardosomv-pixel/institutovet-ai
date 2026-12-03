@@ -27,6 +27,7 @@ import { CommercialPage } from './pages/Commercial';
 import { FunnelPage, LeadPage } from './pages/Funnel';
 import { WhatsAppPage } from './pages/WhatsApp';
 import { StudioLessonPage, StudioLibraryPage, StudioPage, StudioTeachersPage } from './pages/Studio';
+import { ManualPage } from './pages/Manual';
 import { StudioOperationsPage } from './pages/StudioOperations';
 import { StudioWhiteboardPage } from './pages/Studio';
 
@@ -82,6 +83,7 @@ export function App() {
         <Route path="/conteudos" element={<ContentsPage />} />
         <Route path="/conteudos/:id" element={<ContentEditorPage />} />
         <Route path="/backups" element={<Guard perm="backup.manage"><BackupsPage /></Guard>} />
+        <Route path="/manual" element={<ManualPage />} />
         <Route path="/minha-conta" element={<AccountPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

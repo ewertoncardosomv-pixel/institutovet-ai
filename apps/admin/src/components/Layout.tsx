@@ -28,6 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
           {can('users.manage') && <NavLink to="/usuarios">Usuários</NavLink>}
           {can('audit.view') && <NavLink to="/auditoria">Auditoria</NavLink>}
           {can('backup.manage') && <NavLink to="/backups">Backups</NavLink>}
+          <NavLink to="/manual">Manual de operação</NavLink>
         </nav>
         <div className="sidebar-footer">
           <div style={{ color: '#fff', fontWeight: 600 }}>{user?.name}</div>
