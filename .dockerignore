@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+.git
+backups
+studio-media
+**/.env
+**/.env.*
+!**/.env.example
+_para_apagar
+*.zip

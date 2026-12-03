@@ -1,0 +1,56 @@
+name: ivai
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ivai
+      POSTGRES_DB: ivai
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ivai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ivai -d ivai"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://ivai:${DB_PASSWORD}@db:5432/ivai
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ivai_data:/data
+    mem_limit: 1200m
+    networks: [internal]
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+    restart: unless-stopped
+    depends_on: [api]
+    networks:
+      internal: {}
+      proxy:
+        aliases: [ivai-web]
+
+networks:
+  internal: {}
+  proxy:
+    external: true
+    name: ${CADDY_NETWORK}
+
+volumes:
+  ivai_pgdata:
+  ivai_data:

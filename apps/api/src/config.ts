@@ -7,6 +7,8 @@ import { z } from 'zod';
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3333),
+  // Endereço em que a API escuta. Fora do Docker, use 127.0.0.1; dentro do contêiner, 0.0.0.0.
+  HOST: z.string().trim().min(1).default('127.0.0.1'),
   ADMIN_ORIGIN: z.string().url().default('http://localhost:5173'),
   // Lista explícita de proxies confiáveis (IPs/CIDRs). Evita confiar em X-Forwarded-For de qualquer origem.
   TRUST_PROXY: z.string().trim().min(1).default('127.0.0.1'),
